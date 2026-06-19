@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AceAI — AI Interview Coach</title>
+
+  <!-- Bootstrap 5 (local vendor) -->
+  <link href="vendor/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons (local vendor) -->
+  <link href="vendor/css/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     COMPONENT 1 — NAVBAR (Bootstrap Navbar)
+═══════════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top glass-nav" id="mainNav">
+  <div class="container">
+    <!-- Logo -->
+    <a class="navbar-brand logo-text" href="#home">
+      <span class="logo-icon"></span> AceAI
+    </a>
+
+    <!-- Hamburger Toggle (Bootstrap collapse) -->
+    <button class="navbar-toggler border-0" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <i class="bi bi-list fs-2"></i>
+    </button>
+
+    <!-- Nav Links (Bootstrap collapse) -->
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-lg-3">
+          <!-- Sign Up button triggers Modal -->
+          <button class="btn btn-primary-glow px-4 py-2"
+                  data-bs-toggle="modal" data-bs-target="#signupModal">
+            Sign Up Free
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 1 — HERO
+═══════════════════════════════════════════ -->
+<section id="home" class="hero-section d-flex align-items-center">
+
+  <!-- Animated blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <!-- Particle canvas -->
+  <canvas id="cvs"></canvas>
+
+  <div class="container position-relative z-1">
+    <div class="row align-items-center gy-5">
+
+      <!-- Left: Text -->
+      <div class="col-lg-6 hero-text reveal-left">
+        <div class="badge-pill mb-4">
+          <span class="badge-dot"></span> AI-Powered Interview Coach
+        </div>
+        <h1 class="hero-headline">
+          Build the Future <br/>with <span class="gradient-text">AI</span>
+        </h1>
+        <p class="hero-sub mt-3 mb-4">
+          Professional AI-powered interview solutions for businesses and job seekers.
+          Practice smarter, get hired faster.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <!-- COMPONENT 4 — BUTTONS (Bootstrap btn variants) -->
+          <button class="btn btn-primary-glow btn-lg px-5"
+                  data-bs-toggle="modal" data-bs-target="#signupModal">
+            Get Started <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+          <a href="#features" class="btn btn-ghost-outline btn-lg px-5">
+            Learn More
+          </a>
+        </div>
+
+        <!-- Stats row -->
+        <div class="row g-3 mt-4">
+          <div class="col-4 stat-pill reveal">
+            <div class="stat-num">200K+</div>
+            <div class="stat-lbl">Interviews</div>
+          </div>
+          <div class="col-4 stat-pill reveal">
+            <div class="stat-num">94%</div>
+            <div class="stat-lbl">Success Rate</div>
+          </div>
+          <div class="col-4 stat-pill reveal">
+            <div class="stat-num">4.9★</div>
+            <div class="stat-lbl">Rating</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: 3D Visual -->
+      <div class="col-lg-6 d-flex justify-content-center reveal-right">
+        <div class="hero-scene">
+          <!-- Rings -->
+          <div class="rings">
+            <div class="rng"></div>
+            <div class="rng"></div>
+            <div class="rng"></div>
+          </div>
+          <!-- AI Core -->
+          <div class="ai-core">
+            <div class="ai-ball">
+              <div class="ai-face">
+                <div class="ai-eyes">
+                  <span class="ai-eye"></span>
+                  <span class="ai-eye"></span>
+                </div>
+                <div class="ai-mouth"></div>
+              </div>
+            </div>
+            <div class="node"></div><div class="node"></div>
+            <div class="node"></div><div class="node"></div>
+          </div>
+          <!-- Floating cards -->
+          <div class="float-card fc-1 glass-card">
+            <div class="fc-label">Confidence Score</div>
+            <div class="fc-val">87% <span class="text-success">↑</span></div>
+          </div>
+          <div class="float-card fc-2 glass-card">
+            <div class="fc-label">Answer Quality</div>
+            <div class="fc-val">High ✓</div>
+          </div>
+          <div class="float-card fc-3 glass-card">
+            🎙️ <span class="live-dot"></span> LIVE
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 2 — FEATURES (Bootstrap Cards)
+═══════════════════════════════════════════ -->
+<section id="features" class="py-section">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-tag">Features</span>
+      <h2 class="section-title mt-3">Everything You Need to <span class="gradient-text">Ace Any Interview</span></h2>
+      <p class="section-sub">Six powerful AI tools built to take you from nervous to confident — fast.</p>
+    </div>
+
+    <!-- COMPONENT 3 — CARDS (Bootstrap card grid) -->
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="feature-card h-100">
+          <div class="fc-icon-wrap"><i class="bi bi-mic-fill"></i></div>
+          <h5 class="mt-3">Mock Interview AI</h5>
+          <p>Real-time simulation with AI feedback. Practice like it's the real thing with adaptive questions.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="feature-card h-100">
+          <div class="fc-icon-wrap"><i class="bi bi-file-earmark-person"></i></div>
+          <h5 class="mt-3">Resume Analyzer</h5>
+          <p>Get instant ATS optimization scores, keyword suggestions and professional improvements.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="feature-card h-100">
+          <div class="fc-icon-wrap"><i class="bi bi-brain"></i></div>
+          <h5 class="mt-3">AI Feedback Coach</h5>
+          <p>Improve answers in real-time with AI guidance tailored to each question type and industry.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="feature-card h-100">
+          <div class="fc-icon-wrap"><i class="bi bi-graph-up-arrow"></i></div>
+          <h5 class="mt-3">Progress Tracker</h5>
+          <p>Monitor your readiness score over time and see concrete improvements across every session.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="feature-card h-100">
+          <div class="fc-icon-wrap"><i class="bi bi-shield-check"></i></div>
+          <h5 class="mt-3">Industry Questions</h5>
+          <p>Access a library of real interview questions from top companies in 40+ industries.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="feature-card h-100">
+          <div class="fc-icon-wrap"><i class="bi bi-chat-dots"></i></div>
+          <h5 class="mt-3">Speech Analytics</h5>
+          <p>Deep analysis of clarity, pace, filler words and confidence from your voice recordings.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 3 — ACCORDION (FAQ)
+     COMPONENT 7 — ACCORDION (Bootstrap)
+═══════════════════════════════════════════ -->
+<section class="py-section bg-section-alt">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-tag">FAQ</span>
+      <h2 class="section-title mt-3">Frequently Asked <span class="gradient-text">Questions</span></h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8 reveal">
+        <div class="accordion accordion-flush" id="faqAccordion">
+
+          <div class="accordion-item glass-accordion">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                      data-bs-toggle="collapse" data-bs-target="#faq1">
+                How does the AI mock interview work?
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Our AI engine generates questions based on your target role and company. You answer verbally or via text, and our model scores your response on clarity, structure, and relevance — in under 2 seconds.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item glass-accordion">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                      data-bs-toggle="collapse" data-bs-target="#faq2">
+                Is my data private?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Absolutely. All sessions are end-to-end encrypted and never shared with third parties. You control your data and can delete everything at any time from your dashboard.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item glass-accordion">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                      data-bs-toggle="collapse" data-bs-target="#faq3">
+                Can I cancel my subscription anytime?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Yes — no lock-ins, ever. Cancel from your account settings with one click. Your access continues until the end of the billing period, and we never charge after cancellation.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item glass-accordion">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                      data-bs-toggle="collapse" data-bs-target="#faq4">
+                Which industries and roles are supported?
+              </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                We support 40+ industries including Software Engineering, Finance, Marketing, Healthcare, Law, and Product Management. New role templates are added weekly based on user requests.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 4 — PRICING (Bootstrap Cards)
+═══════════════════════════════════════════ -->
+<section id="pricing" class="py-section">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-tag">Pricing</span>
+      <h2 class="section-title mt-3">Simple, <span class="gradient-text">Transparent</span> Pricing</h2>
+      <p class="section-sub">Start free, upgrade when you're ready. No hidden fees.</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      <!-- Starter -->
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="pricing-card h-100">
+          <div class="pricing-tier">Starter</div>
+          <div class="pricing-price">$0<span>/mo</span></div>
+          <p class="pricing-desc">Perfect for getting started with AI-coached prep.</p>
+          <ul class="pricing-list">
+            <li><i class="bi bi-check-circle-fill"></i> 5 Mock Interviews / month</li>
+            <li><i class="bi bi-check-circle-fill"></i> Basic feedback report</li>
+            <li><i class="bi bi-check-circle-fill"></i> 1 Resume analysis</li>
+            <li class="muted"><i class="bi bi-x-circle"></i> Industry question banks</li>
+            <li class="muted"><i class="bi bi-x-circle"></i> Speech analytics</li>
+          </ul>
+          <button class="btn btn-ghost-outline w-100 mt-auto"
+                  data-bs-toggle="modal" data-bs-target="#signupModal">
+            Get Started
+          </button>
+        </div>
+      </div>
+
+      <!-- Professional (highlighted) -->
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="pricing-card pricing-featured h-100">
+          <div class="featured-badge">Most Popular</div>
+          <div class="pricing-tier">Professional</div>
+          <div class="pricing-price">$29<span>/mo</span></div>
+          <p class="pricing-desc">Everything a serious job seeker needs to succeed.</p>
+          <ul class="pricing-list">
+            <li><i class="bi bi-check-circle-fill"></i> Unlimited Mock Interviews</li>
+            <li><i class="bi bi-check-circle-fill"></i> Deep AI feedback reports</li>
+            <li><i class="bi bi-check-circle-fill"></i> Unlimited Resume analyses</li>
+            <li><i class="bi bi-check-circle-fill"></i> All industry question banks</li>
+            <li><i class="bi bi-check-circle-fill"></i> Full speech analytics</li>
+          </ul>
+          <button class="btn btn-primary-glow w-100 mt-auto"
+                  data-bs-toggle="modal" data-bs-target="#signupModal">
+            Start Free Trial
+          </button>
+        </div>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="pricing-card h-100">
+          <div class="pricing-tier">Enterprise</div>
+          <div class="pricing-price">$99<span>/mo</span></div>
+          <p class="pricing-desc">For teams, universities and recruitment firms.</p>
+          <ul class="pricing-list">
+            <li><i class="bi bi-check-circle-fill"></i> Everything in Professional</li>
+            <li><i class="bi bi-check-circle-fill"></i> Team dashboard & analytics</li>
+            <li><i class="bi bi-check-circle-fill"></i> Custom question banks</li>
+            <li><i class="bi bi-check-circle-fill"></i> API Access</li>
+            <li><i class="bi bi-check-circle-fill"></i> Dedicated account manager</li>
+          </ul>
+          <button class="btn btn-ghost-outline w-100 mt-auto"
+                  data-bs-toggle="modal" data-bs-target="#signupModal">
+            Contact Sales
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 5 — TESTIMONIALS
+═══════════════════════════════════════════ -->
+<section id="testimonials" class="py-section bg-section-alt">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-tag">Testimonials</span>
+      <h2 class="section-title mt-3">Loved by <span class="gradient-text">Job Seekers</span> Worldwide</h2>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="testimonial-card h-100">
+          <div class="stars mb-3">★★★★★</div>
+          <p class="testi-quote">"AceAI completely transformed how I prepared. I landed my dream Google SWE role after just 3 weeks of daily practice. The AI feedback is brutally honest — in the best way."</p>
+          <div class="testi-user mt-4">
+            <div class="testi-avatar">AK</div>
+            <div>
+              <div class="testi-name">Ahmed Khan</div>
+              <div class="testi-role">Software Engineer @ Google</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="testimonial-card h-100">
+          <div class="stars mb-3">★★★★★</div>
+          <p class="testi-quote">"The resume analyzer caught 12 ATS issues I had no idea about. After fixing them, my callback rate jumped from 8% to 47%. This tool is worth every penny."</p>
+          <div class="testi-user mt-4">
+            <div class="testi-avatar">SR</div>
+            <div>
+              <div class="testi-name">Sara Reyes</div>
+              <div class="testi-role">Product Manager @ Notion</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="testimonial-card h-100">
+          <div class="stars mb-3">★★★★★</div>
+          <p class="testi-quote">"I used AceAI to prep for 14 days before my McKinsey interview. The confidence tracking feature made me realize exactly where I was losing points. I got the offer."</p>
+          <div class="testi-user mt-4">
+            <div class="testi-avatar">JL</div>
+            <div>
+              <div class="testi-name">James Liu</div>
+              <div class="testi-role">Business Analyst @ McKinsey</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 6 — CONTACT FORM
+     COMPONENT 5 — FORMS (Bootstrap Form)
+═══════════════════════════════════════════ -->
+<section id="contact" class="py-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 reveal">
+        <div class="text-center mb-5">
+          <span class="section-tag">Contact</span>
+          <h2 class="section-title mt-3">Get in <span class="gradient-text">Touch</span></h2>
+          <p class="section-sub">Have questions? Our team responds within 2 hours on business days.</p>
+        </div>
+
+        <div class="contact-card">
+          <form id="contactForm" novalidate>
+            <div class="row g-4">
+              <div class="col-md-6">
+                <label class="form-label" for="cName">Full Name</label>
+                <input type="text" class="form-control custom-input" id="cName"
+                       placeholder="Ahmed Khan" required />
+                <div class="invalid-feedback">Please enter your name.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="cEmail">Email Address</label>
+                <input type="email" class="form-control custom-input" id="cEmail"
+                       placeholder="ahmed@example.com" required />
+                <div class="invalid-feedback">Please enter a valid email.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="cCompany">Company / University</label>
+                <input type="text" class="form-control custom-input" id="cCompany"
+                       placeholder="Google, MIT, etc." />
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="cMsg">Message</label>
+                <textarea class="form-control custom-input" id="cMsg" rows="5"
+                          placeholder="Tell us how we can help..." required></textarea>
+                <div class="invalid-feedback">Please write a message.</div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary-glow btn-lg w-100">
+                  Send Message <i class="bi bi-send ms-2"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     COMPONENT 6 — MODAL (Bootstrap Modal)
+     Sign Up Modal
+═══════════════════════════════════════════ -->
+<div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content glass-modal">
+
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title gradient-text" id="signupModalLabel">
+          <i class="bi bi-lightning-charge-fill me-2"></i>Create Your Free Account
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body pt-3">
+        <p class="text-muted mb-4 small">Join 50,000+ professionals already using AceAI.</p>
+        <form id="signupForm" novalidate>
+          <div class="mb-3">
+            <label class="form-label" for="sName">Full Name</label>
+            <input type="text" class="form-control custom-input" id="sName"
+                   placeholder="Your full name" required />
+            <div class="invalid-feedback">Name is required.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="sEmail">Email</label>
+            <input type="email" class="form-control custom-input" id="sEmail"
+                   placeholder="you@example.com" required />
+            <div class="invalid-feedback">Please enter a valid email.</div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="sPass">Password</label>
+            <div class="input-group">
+              <input type="password" class="form-control custom-input" id="sPass"
+                     placeholder="Min. 8 characters" required minlength="8" />
+              <button class="btn btn-ghost-input" type="button" id="togglePass">
+                <i class="bi bi-eye" id="eyeIcon"></i>
+              </button>
+            </div>
+            <div class="invalid-feedback">Password must be at least 8 characters.</div>
+          </div>
+          <button type="submit" class="btn btn-primary-glow w-100 btn-lg">
+            Create Account — It's Free <i class="bi bi-arrow-right ms-2"></i>
+          </button>
+          <p class="text-center mt-3 small text-muted">
+            By signing up you agree to our <a href="#" class="accent-link">Terms</a> and <a href="#" class="accent-link">Privacy Policy</a>.
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     COMPONENT 8 — FOOTER
+═══════════════════════════════════════════ -->
+<footer class="footer-section">
+  <div class="container">
+    <div class="row gy-5">
+
+      <div class="col-lg-4">
+        <div class="logo-text fs-4 mb-3"><span class="logo-icon"></span> AceAI</div>
+        <p class="text-muted">The smartest way to prepare for interviews — powered by artificial intelligence.</p>
+        <div class="social-links mt-4">
+          <a href="#" class="social-btn"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2 offset-lg-1">
+        <h6 class="footer-heading">Quick Links</h6>
+        <ul class="footer-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-heading">Product</h6>
+        <ul class="footer-list">
+          <li><a href="#">API Access</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-heading">Legal</h6>
+        <ul class="footer-list">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Cookie Settings</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <hr class="footer-divider mt-5 mb-4" />
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <p class="text-muted mb-0 small">© 2025 AceAI Interview Coach. All rights reserved.</p>
+      
+    </div>
+  </div>
+</footer>
+
+
+<!-- Bootstrap 5 JS Bundle (includes Popper) -->
+<script src="vendor/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="js/main.js"></script>
+</body>
+</html>
